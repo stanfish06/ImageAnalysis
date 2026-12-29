@@ -1,0 +1,33 @@
+# Byte-compiled / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# MATLAB reference run outputs (tests/matlab_reference)
+tests/data/*/*/*_python.mat
+tests/data/*/matlab.log
+tests/data/stitch/*/run_*/
+tests/data/.matlab_fixed/
+
+# benchmark inputs and raw timings (make bench-matlab)
+tests/benchmarks/data/
+
+# example notebook runs (make test-notebooks)
+notebooks/.run/

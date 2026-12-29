@@ -36,9 +36,9 @@ def _():
     import numpy as np
     from scipy.io import loadmat
 
-    from heemskerklab.general import LineageTrace, Position
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.templatescripts import (
+    from imageanalysis.general import LineageTrace, Position
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.templatescripts import (
         fateHistories,
         loadMasks,
         maskPrefix,

@@ -29,8 +29,8 @@ def _():
 
     import numpy as np
 
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.preprocessing import runPreprocessing
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.preprocessing import runPreprocessing
 
     # raw data location
     dataDir = Path("/path/to/experiment")

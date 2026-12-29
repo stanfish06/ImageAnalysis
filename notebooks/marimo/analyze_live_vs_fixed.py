@@ -33,9 +33,9 @@ def _():
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from heemskerklab.general.LineageTrace import LineageTrace
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.general.shared import (
+    from imageanalysis.general.LineageTrace import LineageTrace
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.general.shared import (
         corrcoef,
         imadjust,
         mat2gray,

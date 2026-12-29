@@ -34,10 +34,10 @@ def _():
     import tifffile
     from PIL import Image
 
-    from heemskerklab.general.listConditionLabels import listConditionLabels
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.general.parse_MIP_names import parse_MIP_names
-    from heemskerklab.general.shared import (
+    from imageanalysis.general.listConditionLabels import listConditionLabels
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.general.parse_MIP_names import parse_MIP_names
+    from imageanalysis.general.shared import (
         im2uint8,
         imadjust,
         imfilter,
@@ -45,7 +45,7 @@ def _():
         insertText,
         matlabRound,
     )
-    from heemskerklab.preprocessing.stitchedlim import stitchedlim
+    from imageanalysis.preprocessing.stitchedlim import stitchedlim
 
     # experiment folder with meta.mat and MIP/
     dataDir = Path("/path/to/experiment")

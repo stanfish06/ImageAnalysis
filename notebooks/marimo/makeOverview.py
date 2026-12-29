@@ -30,8 +30,8 @@ def _(mo):
 def _():
     from pathlib import Path
 
-    from heemskerklab.fixed import getIntensityLimits, getPlateFileNames, savePreviews
-    from heemskerklab.general.readStack import readStack
+    from imageanalysis.fixed import getIntensityLimits, getPlateFileNames, savePreviews
+    from imageanalysis.general.readStack import readStack
 
     # raw data location
     dataDir = Path("/path/to/experiment")

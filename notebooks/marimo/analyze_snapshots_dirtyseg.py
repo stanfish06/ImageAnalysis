@@ -34,9 +34,9 @@ def _():
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from heemskerklab.fixed.getPlateFileNames import getPlateFileNames
-    from heemskerklab.general.readStack import readStack
-    from heemskerklab.general.shared import (
+    from imageanalysis.fixed.getPlateFileNames import getPlateFileNames
+    from imageanalysis.general.readStack import readStack
+    from imageanalysis.general.shared import (
         imadjust,
         imclose,
         imerode,

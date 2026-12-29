@@ -33,9 +33,9 @@ def _():
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.general.Position import Position
-    from heemskerklab.general.shared import (
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.general.Position import Position
+    from imageanalysis.general.shared import (
         adaptthresh,
         bwconncomp,
         imadjust,
@@ -46,9 +46,9 @@ def _():
         regionprops,
         strel,
     )
-    from heemskerklab.micropattern import Colony
-    from heemskerklab.preprocessing.stitchedlim import stitchedlim
-    from heemskerklab.templatescripts.singleCellQuantification import fileName
+    from imageanalysis.micropattern import Colony
+    from imageanalysis.preprocessing.stitchedlim import stitchedlim
+    from imageanalysis.templatescripts.singleCellQuantification import fileName
 
     # experiment folder with meta.mat
     dataDir = Path("/path/to/experiment")

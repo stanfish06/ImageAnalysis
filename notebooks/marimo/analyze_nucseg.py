@@ -33,17 +33,17 @@ def _():
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from heemskerklab.fixed.cellStats import cellStats
-    from heemskerklab.general.cellDataOverlay import cellDataOverlay
-    from heemskerklab.general.colormaps import orderedcolors
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.general.nuclearSegmentationOverlay import (
+    from imageanalysis.fixed.cellStats import cellStats
+    from imageanalysis.general.cellDataOverlay import cellDataOverlay
+    from imageanalysis.general.colormaps import orderedcolors
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.general.nuclearSegmentationOverlay import (
         nuclearSegmentationOverlay,
     )
-    from heemskerklab.general.Position import Position
-    from heemskerklab.general.shared import imadjust, imwrite, mat2gray, nanmean, nanstd
-    from heemskerklab.live.makeSignalingGraphs import makeSignalingGraphs
-    from heemskerklab.preprocessing.nuclearCleanup import nuclearCleanup
+    from imageanalysis.general.Position import Position
+    from imageanalysis.general.shared import imadjust, imwrite, mat2gray, nanmean, nanstd
+    from imageanalysis.live.makeSignalingGraphs import makeSignalingGraphs
+    from imageanalysis.preprocessing.nuclearCleanup import nuclearCleanup
 
     # raw data location
     dataDir = Path("/path/to/experiment")

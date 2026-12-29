@@ -32,10 +32,10 @@ def _():
 
     import numpy as np
 
-    from heemskerklab.fixed.cellStats import cellStats
-    from heemskerklab.general import Position
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.templatescripts import (
+    from imageanalysis.fixed.cellStats import cellStats
+    from imageanalysis.general import Position
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.templatescripts import (
         colonyCenter,
         dataMatrix,
         dataMatrixName,

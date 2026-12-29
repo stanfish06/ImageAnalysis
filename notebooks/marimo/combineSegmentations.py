@@ -29,8 +29,8 @@ def _():
 def _():
     from pathlib import Path
 
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.templatescripts import (
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.templatescripts import (
         combinePosition,
         consolidate_cp_masks,
         makePositionMasks,

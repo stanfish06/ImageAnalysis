@@ -33,8 +33,8 @@ def _():
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from heemskerklab.general.Position import Position
-    from heemskerklab.general.shared import matlabSum
+    from imageanalysis.general.Position import Position
+    from imageanalysis.general.shared import matlabSum
 
     # raw data location
     dataDir = Path("/path/to/experiment")

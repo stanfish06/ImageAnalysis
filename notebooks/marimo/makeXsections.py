@@ -33,9 +33,9 @@ def _():
     import matplotlib.pyplot as plt
     import numpy as np
 
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.general.readStack import readStack
-    from heemskerklab.general.shared import (
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.general.readStack import readStack
+    from imageanalysis.general.shared import (
         imadjust,
         imgaussfilt,
         imopen,

@@ -37,10 +37,10 @@ def _():
     import tifffile
     from scipy.io import loadmat
 
-    from heemskerklab.general import LineageTrace, Position
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.sixi import makeNucCytMasks
-    from heemskerklab.templatescripts import (
+    from imageanalysis.general import LineageTrace, Position
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.sixi import makeNucCytMasks
+    from imageanalysis.templatescripts import (
         fateHistories,
         maskPrefix,
         quantifyPosition2D,

@@ -37,18 +37,18 @@ def _():
     import numpy as np
     from scipy.io import loadmat
 
-    from heemskerklab.cellpose.extractDataMultiZ import extractDataMultiZ
-    from heemskerklab.cellpose.makeSegmentationCrossSection import (
+    from imageanalysis.cellpose.extractDataMultiZ import extractDataMultiZ
+    from imageanalysis.cellpose.makeSegmentationCrossSection import (
         makeSegmentationCrossSection,
     )
-    from heemskerklab.fixed.cellStats import cellStats
-    from heemskerklab.general.colormaps import lines
-    from heemskerklab.general.countPopulations import countPopulations
-    from heemskerklab.general.makeXsection import makeXsection
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.general.Position import Position
-    from heemskerklab.general.readStack import readStack
-    from heemskerklab.general.shared import (
+    from imageanalysis.fixed.cellStats import cellStats
+    from imageanalysis.general.colormaps import lines
+    from imageanalysis.general.countPopulations import countPopulations
+    from imageanalysis.general.makeXsection import makeXsection
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.general.Position import Position
+    from imageanalysis.general.readStack import readStack
+    from imageanalysis.general.shared import (
         bwarea,
         bwareaopen,
         imadjust,
@@ -59,7 +59,7 @@ def _():
         strel,
         stretchlim,
     )
-    from heemskerklab.micropattern import (
+    from imageanalysis.micropattern import (
         Colony,
         micropatternPieVis,
         micropatternPieVisConditions,
@@ -67,7 +67,7 @@ def _():
         radialPositive,
         scatterMicropattern,
     )
-    from heemskerklab.preprocessing.stitchedlim import stitchedlim
+    from imageanalysis.preprocessing.stitchedlim import stitchedlim
 
     # raw data location
     dataDir = Path("/path/to/data")

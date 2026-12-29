@@ -28,9 +28,9 @@ def _(mo):
 def _():
     from pathlib import Path
 
-    from heemskerklab.general import Position
-    from heemskerklab.general.Metadata import Metadata
-    from heemskerklab.templatescripts import loadMasks, maskPrefix, quantifyPosition
+    from imageanalysis.general import Position
+    from imageanalysis.general.Metadata import Metadata
+    from imageanalysis.templatescripts import loadMasks, maskPrefix, quantifyPosition
 
     # experiment folder
     dataDir = Path("/path/to/experiment")

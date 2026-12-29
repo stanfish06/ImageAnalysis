@@ -1,0 +1,49 @@
+pre-commit:
+  piped: true
+  jobs:
+    - name: format-pyproject
+      glob: "pyproject.toml"
+      run: uv run pyproject-fmt pyproject.toml >/dev/null || uv run pyproject-fmt pyproject.toml
+      stage_fixed: true
+
+    - name: format-doc
+      glob: "src/**/*.py"
+      run: >-
+        uv run docformatter --in-place --pre-summary-newline --wrap-summaries 88 --wrap-descriptions 88 {staged_files}
+        || uv run docformatter --in-place --pre-summary-newline --wrap-summaries 88 --wrap-descriptions 88 {staged_files}
+      stage_fixed: true
+
+    # requirements.txt
+    - name: requirements
+      glob:
+        - "pyproject.toml"
+        - "uv.lock"
+      run: uv export --quiet --locked --no-dev --no-hashes --format requirements.txt -o requirements.txt && git add requirements.txt
+
+    - name: base-yml
+      glob:
+        - ".python-version"
+        - "base.yml"
+      run: uv run python scripts/sync_base_yml.py && git add base.yml
+
+    - name: format-code
+      glob: "**/*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+
+    - name: lint-ruff
+      glob: "**/*.py"
+      run: uv run ruff check --fix {staged_files}
+      stage_fixed: true
+
+    - name: lint-pyright
+      glob: "**/*.py"
+      run: uv run pyright
+
+    - name: lint-pyrefly
+      glob: "**/*.py"
+      run: uv run pyrefly check src
+
+    - name: lint-ty
+      glob: "**/*.py"
+      run: uv run ty check src tests

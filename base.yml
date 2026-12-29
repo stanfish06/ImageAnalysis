@@ -1,0 +1,20 @@
+# conda env create -f base.yml
+# conda activate heemskerklab
+name: imageanalysis
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  # matches .python-version and requires-python in pyproject.toml
+  - python=3.11
+  # Bio-Formats runs in a JVM; scyjava downloads its jars on first use
+  - openjdk=21
+  - pip
+  - pip:
+      # relative to this file; installs this package in editable mode (-e .)
+      - -r requirements.txt
+variables:
+  # bioio-bioformats (through bffile and scyjava) otherwise downloads its own JRE
+  # and ignores this env's openjdk
+  BFF_JAVA_VERSION: "21"
+  BFF_JAVA_FETCH: never

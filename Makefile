@@ -7,7 +7,7 @@ PYREFLY := uv run pyrefly check src
 TY := uv run ty check src
 
 .DEFAULT_GOAL := help
-.PHONY: help doctor check lint lint-pyright lint-ruff lint-pyrefly lint-ty requirements base-yml \
+.PHONY: help doctor check test lint lint-pyright lint-ruff lint-pyrefly lint-ty requirements base-yml \
 	format format-pyproject format-doc format-code
 
 help: ## list targets
@@ -23,6 +23,9 @@ doctor: ## check local tool versions
 	@test -f "$$(git rev-parse --git-path hooks/pre-commit)" && echo "pre-commit hook installed" || echo "pre-commit hook missing: lefthook install"
 
 check: format lint
+
+test: ## run pytest
+	uv run pytest
 
 format-pyproject: ## pyproject-fmt
 	$(PYPROJECT_FMT) >/dev/null || $(PYPROJECT_FMT)

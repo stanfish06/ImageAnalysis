@@ -1,3 +1,5 @@
+"""Data containers for micropattern colony."""
+
 from __future__ import annotations
 
 import warnings
@@ -111,9 +113,7 @@ class Colony(Position):
     def extractData(
         self, dataDir: str | Path, opts: Mapping[str, Any] | None = None
     ) -> dict[str, Any]:
-        """Run ``Position.extractData``, then center the colony and drop cells outside
-        it.
-        """
+        """Center the colony and drop cells outside it."""
         debugInfo = super().extractData(dataDir, opts)
         self.center = np.zeros((self.nTime, 2), dtype=np.float64)
         self.setCenter()

@@ -111,7 +111,9 @@ class Colony(Position):
     def extractData(
         self, dataDir: str | Path, opts: Mapping[str, Any] | None = None
     ) -> dict[str, Any]:
-        """Run ``Position.extractData``, then center the colony and drop cells outside it."""
+        """Run ``Position.extractData``, then center the colony and drop cells outside
+        it.
+        """
         debugInfo = super().extractData(dataDir, opts)
         self.center = np.zeros((self.nTime, 2), dtype=np.float64)
         self.setCenter()

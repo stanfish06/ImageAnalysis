@@ -45,8 +45,8 @@ def consolidate_cp_masks(dataDir: str | Path, barenames: list[str]) -> None:
     Merge the per-slice cellpose mask PNGs of each position into one TIFF stack.
 
     Reads ``<prefix>_z%04d_cp_masks.png``, writes ``<prefix>_cp_masks.tif`` and moves
-    the PNGs to ``cp_masks/``. Skipped when the first position's first PNG is
-    already in ``cp_masks/`` and no longer in ``dataDir``.
+    the PNGs to ``cp_masks/``. Skipped when the first position's first PNG is already in
+    ``cp_masks/`` and no longer in ``dataDir``.
     """
     import tifffile
     from PIL import Image

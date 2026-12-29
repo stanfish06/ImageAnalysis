@@ -41,7 +41,13 @@ def _():
         nuclearSegmentationOverlay,
     )
     from imageanalysis.general.Position import Position
-    from imageanalysis.general.shared import imadjust, imwrite, mat2gray, nanmean, nanstd
+    from imageanalysis.general.shared import (
+        imadjust,
+        imwrite,
+        mat2gray,
+        nanmean,
+        nanstd,
+    )
     from imageanalysis.live.makeSignalingGraphs import makeSignalingGraphs
     from imageanalysis.preprocessing.nuclearCleanup import nuclearCleanup
 

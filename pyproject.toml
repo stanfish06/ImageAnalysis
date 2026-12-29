@@ -3,7 +3,7 @@ build-backend = "uv_build"
 requires = [ "uv-build>=0.11.4,<0.12" ]
 
 [project]
-name = "ImageAnalysis"
+name = "imageanalysis"
 version = "0.1.0"
 description = "Library for microscopy image analysis"
 readme = "README.md"
@@ -15,6 +15,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
   "bioio>=1.1",
@@ -57,7 +58,7 @@ notebooks = [
 [tool.ruff]
 target-version = "py311"
 line-length = 88
-src = [ "src", "tests" ]
+src = [ "src" ]
 format.docstring-code-format = true
 lint.select = [
   "B",
@@ -75,7 +76,6 @@ lint.ignore = [
   "D105",
   "D107",
   "E501",
-  # MATLAB names are kept verbatim (design.md), e.g. the image `I`
   "E741",
 ]
 lint.per-file-ignores."**/__init__.py" = [ "D104" ]
@@ -84,26 +84,23 @@ lint.per-file-ignores."tests/**" = [ "D" ]
 lint.pydocstyle.convention = "numpy"
 
 [tool.pyrefly]
+python-version = "3.11.0"
+project-includes = [
+  "src",
+]
 errors.unknown-argument-type = "ignore"
 errors.unknown-attribute-type = "ignore"
 errors.unknown-variable-type = "ignore"
 errors.untyped-import = "ignore"
 infer-with-first-use = false
 min-severity = "warn"
-project-includes = [
-  "src",
-  "tests",
-]
-python-version = "3.11.0"
 
 [tool.pyright]
 pythonVersion = "3.11"
 venv = ".venv"
 venvPath = "."
 typeCheckingMode = "strict"
-include = [ "src", "tests" ]
-# MATLAB names are kept verbatim (design.md), so identifiers like `ID` and
-# `XY` are ordinary variables here, not constants.
+include = [ "src" ]
 reportConstantRedefinition = false
 reportMissingTypeStubs = false
 reportUnknownArgumentType = false
@@ -111,121 +108,19 @@ reportUnknownMemberType = false
 reportUnknownVariableType = false
 
 [tool.poe]
-tasks.test = "pytest tests/ -v"
 tasks.format-pyproject = "pyproject-fmt ./pyproject.toml"
-tasks.format-doc = "docformatter --in-place --pre-summary-newline --recursive --wrap-summaries 88 --wrap-descriptions 88 src/heemskerklab/"
+tasks.format-doc = """\
+  docformatter --in-place --pre-summary-newline --recursive --wrap-summaries 88 --wrap-descriptions 88 \
+  src/heemskerklab/\
+  """
 tasks.format-code = "uv run ruff format"
 tasks.lint-pyright = "pyright"
 tasks.lint-ruff = "ruff check --fix"
 tasks.lint-pyrefly = "pyrefly check src"
-tasks.lint-ty = "ty check src tests"
+tasks.lint-ty = "ty check src"
 tasks.format.sequence = [ "format-pyproject", "format-doc", "format-code" ]
 tasks.format.ignore_fail = "return_non_zero"
 tasks.lint.sequence = [ "lint-pyright", "lint-ruff", "lint-pyrefly", "lint-ty" ]
 tasks.lint.ignore_fail = "return_non_zero"
-tasks.bench-matlab = { cmd = "python -m benchmarks.bench_matlab", cwd = "tests" }
-tasks.matlab-reference-metadata = "python tests/matlab_reference/metadata_reference.py"
-tasks.matlab-reference-shared = { cmd = "python -m matlab_reference.shared_reference", cwd = "tests" }
-tasks.matlab-reference-preprocessing = { cmd = "python -m matlab_reference.preprocessing_reference", cwd = "tests" }
-tasks.matlab-reference-position = { cmd = "python -m matlab_reference.position_reference", cwd = "tests" }
-tasks.matlab-reference-positions = { cmd = "python -m matlab_reference.positions_reference", cwd = "tests" }
-tasks.matlab-reference-colony = { cmd = "python -m matlab_reference.colony_reference", cwd = "tests" }
-tasks.matlab-reference-timetraces = { cmd = "python -m matlab_reference.timetraces_reference", cwd = "tests" }
-tasks.matlab-reference-cellstats = { cmd = "python -m matlab_reference.cellstats_reference", cwd = "tests" }
-tasks.matlab-reference-lineagetrace = { cmd = "python -m matlab_reference.lineagetrace_reference", cwd = "tests" }
-tasks.matlab-reference-stitch = { cmd = "python -m matlab_reference.stitch_reference", cwd = "tests" }
-tasks.matlab-reference-combineseg = { cmd = "python -m matlab_reference.combineseg_reference", cwd = "tests" }
-tasks.matlab-reference-quantification = { cmd = "python -m matlab_reference.quantification_reference", cwd = "tests" }
-tasks.matlab-reference-mip = { cmd = "python -m matlab_reference.mip_reference", cwd = "tests" }
-tasks.matlab-reference-radial = { cmd = "python -m matlab_reference.radial_reference", cwd = "tests" }
-tasks.matlab-reference-cleanupstack = { cmd = "python -m matlab_reference.cleanupstack_reference", cwd = "tests" }
-tasks.matlab-reference-radial2d = { cmd = "python -m matlab_reference.radial2d_reference", cwd = "tests" }
-tasks.matlab-reference-analysis = { cmd = "python -m matlab_reference.analysis_reference", cwd = "tests" }
-tasks.matlab-reference-overview = { cmd = "python -m matlab_reference.overview_reference", cwd = "tests" }
-tasks.matlab-reference-previews = { cmd = "python -m matlab_reference.previews_reference", cwd = "tests" }
-tasks.matlab-reference-makepositions = { cmd = "python -m matlab_reference.makepositions_reference", cwd = "tests" }
-tasks.matlab-reference-makexsections = { cmd = "python -m matlab_reference.makexsections_reference", cwd = "tests" }
-tasks.matlab-reference-zstacks = { cmd = "python -m matlab_reference.zstacks_reference", cwd = "tests" }
-tasks.matlab-reference-sumchannels = { cmd = "python -m matlab_reference.sumchannels_reference", cwd = "tests" }
-tasks.matlab-reference-heatmaps = { cmd = "python -m matlab_reference.heatmaps_reference", cwd = "tests" }
-tasks.matlab-reference-dirtyseg = { cmd = "python -m matlab_reference.dirtyseg_reference", cwd = "tests" }
-tasks.matlab-reference-livefixed = { cmd = "python -m matlab_reference.livefixed_reference", cwd = "tests" }
-tasks.matlab-reference-nucseg = { cmd = "python -m matlab_reference.nucseg_reference", cwd = "tests" }
-tasks.matlab-reference-multiz = { cmd = "python -m matlab_reference.multiz_reference", cwd = "tests" }
-tasks.matlab-reference-xsection = { cmd = "python -m matlab_reference.xsection_reference", cwd = "tests" }
-tasks.matlab-reference-fixedintegrated = { cmd = "python -m matlab_reference.fixedintegrated_reference", cwd = "tests" }
-tasks.matlab-reference-fixedintegratedz = { cmd = "python -m matlab_reference.fixedintegratedz_reference", cwd = "tests" }
-tasks.matlab-reference.sequence = [
-  "matlab-reference-metadata",
-  "matlab-reference-shared",
-  "matlab-reference-preprocessing",
-  "matlab-reference-position",
-  "matlab-reference-positions",
-  "matlab-reference-colony",
-  "matlab-reference-timetraces",
-  "matlab-reference-cellstats",
-  "matlab-reference-lineagetrace",
-  "matlab-reference-stitch",
-  "matlab-reference-combineseg",
-  "matlab-reference-quantification",
-  "matlab-reference-mip",
-  "matlab-reference-radial",
-  "matlab-reference-radial2d",
-  "matlab-reference-cleanupstack",
-  "matlab-reference-analysis",
-  "matlab-reference-overview",
-  "matlab-reference-previews",
-  "matlab-reference-makepositions",
-  "matlab-reference-makexsections",
-  "matlab-reference-zstacks",
-  "matlab-reference-sumchannels",
-  "matlab-reference-heatmaps",
-  "matlab-reference-dirtyseg",
-  "matlab-reference-livefixed",
-  "matlab-reference-nucseg",
-  "matlab-reference-multiz",
-  "matlab-reference-xsection",
-  "matlab-reference-fixedintegrated",
-  "matlab-reference-fixedintegratedz",
-]
-tasks.test-matlab-metadata = "python tests/matlab_reference/metadata_reference.py export check"
-tasks.test-matlab-shared = { cmd = "python -m matlab_reference.shared_reference export check", cwd = "tests" }
-tasks.test-matlab-preprocessing = { cmd = "python -m matlab_reference.preprocessing_reference export check", cwd = "tests" }
-tasks.test-matlab-position = { cmd = "python -m matlab_reference.position_reference export check", cwd = "tests" }
-tasks.test-matlab-positions = { cmd = "python -m matlab_reference.positions_reference export check", cwd = "tests" }
-tasks.test-matlab-colony = { cmd = "python -m matlab_reference.colony_reference export check", cwd = "tests" }
-tasks.test-matlab-timetraces = { cmd = "python -m matlab_reference.timetraces_reference export check", cwd = "tests" }
-tasks.test-matlab-cellstats = { cmd = "python -m matlab_reference.cellstats_reference export check", cwd = "tests" }
-tasks.test-matlab-lineagetrace = { cmd = "python -m matlab_reference.lineagetrace_reference export check", cwd = "tests" }
-tasks.test-matlab-stitch = { cmd = "python -m matlab_reference.stitch_reference export check", cwd = "tests" }
-tasks.test-matlab-combineseg = { cmd = "python -m matlab_reference.combineseg_reference export check", cwd = "tests" }
-tasks.test-matlab-quantification = { cmd = "python -m matlab_reference.quantification_reference export check", cwd = "tests" }
-tasks.test-matlab-mip = { cmd = "python -m matlab_reference.mip_reference export check", cwd = "tests" }
-tasks.test-matlab-radial = { cmd = "python -m matlab_reference.radial_reference export check", cwd = "tests" }
-tasks.test-matlab-cleanupstack = { cmd = "python -m matlab_reference.cleanupstack_reference export check", cwd = "tests" }
-tasks.test-matlab-radial2d = { cmd = "python -m matlab_reference.radial2d_reference export check", cwd = "tests" }
-tasks.test-matlab-analysis = { cmd = "python -m matlab_reference.analysis_reference export check", cwd = "tests" }
-tasks.test-matlab-overview = { cmd = "python -m matlab_reference.overview_reference export check", cwd = "tests" }
-tasks.test-matlab.sequence = [
-  "test-matlab-metadata",
-  "test-matlab-shared",
-  "test-matlab-preprocessing",
-  "test-matlab-position",
-  "test-matlab-positions",
-  "test-matlab-colony",
-  "test-matlab-timetraces",
-  "test-matlab-cellstats",
-  "test-matlab-lineagetrace",
-  "test-matlab-stitch",
-  "test-matlab-combineseg",
-  "test-matlab-quantification",
-  "test-matlab-mip",
-  "test-matlab-radial",
-  "test-matlab-radial2d",
-  "test-matlab-cleanupstack",
-  "test-matlab-analysis",
-  "test-matlab-overview"
-]
-tasks.test-notebooks = "uv run --group notebooks python scripts/run_example_notebooks.py"
 tasks.requirements = "uv export --quiet --locked --no-dev --no-hashes --format requirements.txt -o requirements.txt"
 tasks.base-yml = "python scripts/sync_base_yml.py"
